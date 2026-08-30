@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Altap.Biz TikTok Live</title>
+<title>TikTok Live Hədiyyə</title>
 
 <style>
 * {
@@ -14,233 +14,126 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
     background:
-        radial-gradient(circle at 15% 20%, rgba(0,242,234,.25), transparent 30%),
-        radial-gradient(circle at 85% 25%, rgba(255,0,80,.28), transparent 30%),
-        radial-gradient(circle at 50% 90%, rgba(0,242,234,.15), transparent 35%),
-        #050505;
+        radial-gradient(circle at 15% 20%, rgba(37,244,238,.16), transparent 28%),
+        radial-gradient(circle at 85% 75%, rgba(254,44,85,.16), transparent 30%),
+        linear-gradient(145deg, #050507, #101014 50%, #050507);
     color: white;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-/* NEON ARXA FON */
-body::before {
-    content: "";
-    position: fixed;
-    width: 300px;
-    height: 300px;
-    background: #00f2ea;
-    filter: blur(130px);
-    opacity: .15;
-    top: -100px;
-    left: -100px;
-    z-index: -1;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    width: 300px;
-    height: 300px;
-    background: #ff0050;
-    filter: blur(130px);
-    opacity: .15;
-    right: -100px;
-    bottom: -100px;
-    z-index: -1;
 }
 
 .container {
-    max-width: 700px;
-    margin: auto;
-    padding: 18px 12px 30px;
-}
-
-/* LOGO */
-.logo {
-    text-align: center;
-    font-size: 28px;
-    font-weight: 900;
-    margin-bottom: 18px;
-    letter-spacing: 1px;
-    text-shadow:
-        3px 3px 0 #ff0050,
-        -3px -3px 0 #00f2ea;
-}
-
-/* CANLI */
-.live {
-    display: inline-block;
-    background: #ff0050;
-    padding: 7px 14px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 15px;
-    box-shadow: 0 0 20px rgba(255,0,80,.5);
-}
-
-/* MARQUEE */
-.marquee {
     width: 100%;
-    overflow: hidden;
-    background: rgba(0,0,0,.65);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 15px;
-    padding: 14px 0;
-    margin-bottom: 18px;
-    white-space: nowrap;
-}
-
-.marquee span {
-    display: inline-block;
-    padding-left: 100%;
-    animation: scroll 13s linear infinite;
-    font-size: 17px;
-    font-weight: 800;
-}
-
-@keyframes scroll {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(-100%);
-    }
-}
-
-/* BAŞLIQ */
-.title {
-    text-align: center;
-    font-size: 21px;
-    font-weight: 900;
-    line-height: 1.35;
-    margin: 18px 0 10px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #ccc;
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 20px;
-}
-
-/* HƏDİYYƏLƏR */
-.offers {
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    justify-content: center;
+    padding: 35px 18px;
+    gap: 16px;
 }
 
-.offer {
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.header .line {
+    width: 90px;
+    height: 3px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, #25f4ee, #fe2c55);
+    border-radius: 10px;
+}
+
+.card {
     position: relative;
+    width: 100%;
+    min-height: 105px;
+    border-radius: 22px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-
-    background: rgba(15,15,18,.88);
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 17px;
-
-    padding: 13px;
-
+    padding: 14px 18px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.12);
     box-shadow:
-        0 8px 25px rgba(0,0,0,.35),
-        inset 0 0 20px rgba(255,255,255,.015);
-
-    transition: .25s;
+        0 10px 35px rgba(0,0,0,.35),
+        inset 0 1px rgba(255,255,255,.05);
+    backdrop-filter: blur(12px);
 }
 
-.offer:hover {
-    transform: translateY(-2px);
-    border-color: #00f2ea;
-    box-shadow:
-        0 0 20px rgba(0,242,234,.2);
-}
-
-.gift {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 4px;
+    border-radius: 10px;
+    background: linear-gradient(#25f4ee, #fe2c55);
 }
 
 .icon {
-    width: 52px;
-    height: 52px;
-
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: linear-gradient(
-        135deg,
-        rgba(0,242,234,.15),
-        rgba(255,0,80,.15)
-    );
-
-    border-radius: 14px;
-    font-size: 28px;
-
-    border: 1px solid rgba(255,255,255,.08);
+    margin-right: 17px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.1);
 }
 
-.name {
-    font-size: 16px;
-    font-weight: 800;
+.icon svg {
+    width: 52px;
+    height: 52px;
 }
 
-.coin {
-    color: #aaa;
-    font-size: 12px;
-    margin-top: 4px;
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
-.followers {
-    background: linear-gradient(
-        90deg,
-        #ff0050,
-        #fe2c55
-    );
-
-    padding: 9px 13px;
-    border-radius: 11px;
-
-    font-size: 13px;
+.gift {
+    font-size: 20px;
     font-weight: 900;
-
-    box-shadow: 0 0 14px rgba(255,0,80,.25);
+    letter-spacing: .5px;
 }
 
-/* ALT MƏTN */
-.bottom-marquee {
-    margin-top: 20px;
-    overflow: hidden;
-    white-space: nowrap;
-    background: rgba(0,0,0,.65);
-    border-radius: 14px;
-    padding: 13px 0;
-    border: 1px solid rgba(0,242,234,.15);
+.action {
+    font-size: 16px;
+    font-weight: 600;
+    color: #d9d9dd;
 }
 
-.bottom-marquee span {
-    display: inline-block;
-    padding-left: 100%;
-    animation: scroll 11s linear infinite;
-    color: #00f2ea;
-    font-weight: 800;
+.number {
+    color: #25f4ee;
+    font-weight: 900;
 }
 
-/* BRAND */
-.brand {
+.card:nth-child(2) .number,
+.card:nth-child(4) .number {
+    color: #fe2c55;
+}
+
+.footer {
     text-align: center;
-    margin-top: 20px;
-    color: #777;
+    margin-top: 8px;
     font-size: 13px;
-    font-weight: bold;
+    color: #999;
+    letter-spacing: .5px;
 }
 </style>
 </head>
@@ -249,125 +142,162 @@ body::after {
 
 <div class="container">
 
-    <div class="logo">
-        Altap.Biz
+    <div class="header">
+        <h1>Hədiyyə göndər — Takibçi qazan</h1>
+        <div class="line"></div>
     </div>
 
-    <div style="text-align:center;">
-        <div class="live">🔴 CANLI</div>
-    </div>
+    <!-- GÜL -->
+    <div class="card">
 
-    <!-- SAĞDAN SOLA GEDƏN MƏTN -->
-    <div class="marquee">
-        <span>
-            🔥 SƏHİFƏNİZİN TAKİPÇİSİNİ ARTIRMAQ İSTƏYƏNLƏR ÜÇÜN ƏLA FÜRSƏT! 🚀
-        </span>
-    </div>
+        <div class="icon">
+            <svg viewBox="0 0 100 100" fill="none">
+                <path d="M50 91C50 91 47 65 50 48"
+                      stroke="#ff3158"
+                      stroke-width="6"
+                      stroke-linecap="round"/>
 
-    <div class="title">
-        🎁 TikTok canlı yayımında hədiyyə atın
-    </div>
+                <path d="M50 64C38 59 30 61 24 70C37 74 46 72 50 64Z"
+                      fill="#25f4ee"/>
 
-    <div class="subtitle">
-        Qarşılığında qalıcı takipçi qazanın!
-    </div>
+                <path d="M50 70C62 64 71 67 77 76C64 80 55 77 50 70Z"
+                      fill="#25f4ee"/>
 
-    <div class="offers">
+                <path d="M50 52C42 46 39 36 43 28C49 33 52 41 50 52Z"
+                      fill="#fe2c55"/>
 
-        <div class="offer">
-            <div class="gift">
-                <div class="icon">🌹</div>
-                <div>
-                    <div class="name">Roza</div>
-                    <div class="coin">10 jeton</div>
-                </div>
-            </div>
-            <div class="followers">80 takipçi</div>
+                <path d="M50 52C58 45 61 35 57 27C51 33 48 42 50 52Z"
+                      fill="#ff5577"/>
+
+                <path d="M50 52C37 48 30 39 31 29C41 32 48 40 50 52Z"
+                      fill="#ff3158"/>
+
+                <path d="M50 52C63 48 70 39 69 29C59 33 52 41 50 52Z"
+                      fill="#ff6a88"/>
+
+                <circle cx="50" cy="51" r="8" fill="#ffb000"/>
+            </svg>
         </div>
 
-        <div class="offer">
-            <div class="gift">
-                <div class="icon">🌸</div>
-                <div>
-                    <div class="name">Parfüm</div>
-                    <div class="coin">20 jeton</div>
-                </div>
-            </div>
-            <div class="followers">100 takipçi</div>
-        </div>
-
-        <div class="offer">
-            <div class="gift">
-                <div class="icon">🍩</div>
-                <div>
-                    <div class="name">Ponçik</div>
-                </div>
-            </div>
-            <div class="followers">150 takipçi</div>
-        </div>
-
-        <div class="offer">
-            <div class="gift">
-                <div class="icon">🎩</div>
-                <div>
-                    <div class="name">Şapka</div>
-                </div>
-            </div>
-            <div class="followers">300 takipçi</div>
-        </div>
-
-        <div class="offer">
-            <div class="gift">
-                <div class="icon">🐼</div>
-                <div>
-                    <div class="name">Panda Paws</div>
-                </div>
-            </div>
-            <div class="followers">600 takipçi</div>
-        </div>
-
-        <div class="offer">
-            <div class="gift">
-                <div class="icon">🎸</div>
-                <div>
-                    <div class="name">Gitara</div>
-                </div>
-            </div>
-            <div class="followers">800 takipçi</div>
-        </div>
-
-        <div class="offer">
-            <div class="gift">
-                <div class="icon">🧸</div>
-                <div>
-                    <div class="name">Mişka ayısı</div>
-                </div>
-            </div>
-            <div class="followers">1000 takipçi</div>
-        </div>
-
-        <div class="offer">
-            <div class="gift">
-                <div class="icon">🔫</div>
-                <div>
-                    <div class="name">Para tapança</div>
-                </div>
-            </div>
-            <div class="followers">3500 takipçi</div>
+        <div class="info">
+            <div class="gift">50 GÜL</div>
+            <div class="action"><span class="number">150</span> Takibçi göndərək</div>
         </div>
 
     </div>
 
-    <!-- SAĞDAN SOLA -->
-    <div class="bottom-marquee">
-        <span>
-            ✨ Hədiyyəni at, takipçini al! &nbsp;&nbsp;&nbsp;
-            📈 Səhifənizi böyütmək istəyirsinizsə, buyurun!
-        </span>
+    <!-- TAC -->
+    <div class="card">
+
+        <div class="icon">
+            <svg viewBox="0 0 100 100">
+                <path d="M15 31L27 67H73L85 31L65 48L50 25L35 48L15 31Z"
+                      fill="#ffd43b"
+                      stroke="#fff1a8"
+                      stroke-width="3"
+                      stroke-linejoin="round"/>
+
+                <path d="M25 67H75V77H25V67Z"
+                      fill="#f5a900"/>
+
+                <circle cx="15" cy="31" r="5" fill="#fff0a0"/>
+                <circle cx="50" cy="25" r="5" fill="#fff0a0"/>
+                <circle cx="85" cy="31" r="5" fill="#fff0a0"/>
+            </svg>
+        </div>
+
+        <div class="info">
+            <div class="gift">TAC</div>
+            <div class="action"><span class="number">300</span> Takibçi göndərək</div>
+        </div>
+
     </div>
 
-    <div class="brand">
-        Altap.Biz
+    <!-- PARA TƏPANCA -->
+    <div class="card">
+
+        <div class="icon">
+            <svg viewBox="0 0 100 100">
+                <path d="M28 48H63C70 48 75 53 75 60V67H58V59H48V76H32V66H20V54C20 50 23 48 28 48Z"
+                      fill="#28e6b0"
+                      stroke="#d5fff3"
+                      stroke-width="3"/>
+
+                <path d="M63 48V36H81V53"
+                      fill="#28e6b0"
+                      stroke="#d5fff3"
+                      stroke-width="3"/>
+
+                <circle cx="48" cy="58" r="7"
+                        fill="#ffd43b"/>
+
+                <path d="M34 76H54V83H34V76Z"
+                      fill="#18a67f"/>
+
+                <path d="M81 36L87 30"
+                      stroke="#25f4ee"
+                      stroke-width="4"
+                      stroke-linecap="round"/>
+
+                <path d="M88 40L95 39"
+                      stroke="#25f4ee"
+                      stroke-width="4"
+                      stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="info">
+            <div class="gift">PARA TƏPANCASI</div>
+            <div class="action"><span class="number">1500</span> Takibçi göndərək</div>
+        </div>
+
+    </div>
+
+    <!-- MİŞKA -->
+    <div class="card">
+
+        <div class="icon">
+            <svg viewBox="0 0 100 100">
+
+                <circle cx="31" cy="34" r="15"
+                        fill="#c98b62"
+                        stroke="#f2c4a3"
+                        stroke-width="3"/>
+
+                <circle cx="69" cy="34" r="15"
+                        fill="#c98b62"
+                        stroke="#f2c4a3"
+                        stroke-width="3"/>
+
+                <circle cx="50" cy="57" r="31"
+                        fill="#d99a6c"
+                        stroke="#f2c4a3"
+                        stroke-width="3"/>
+
+                <circle cx="39" cy="54" r="4" fill="#151515"/>
+                <circle cx="61" cy="54" r="4" fill="#151515"/>
+
+                <ellipse cx="50" cy="67" rx="11" ry="8"
+                         fill="#f0c09d"/>
+
+                <circle cx="50" cy="65" r="4" fill="#4d3023"/>
+
+                <path d="M43 73C47 78 53 78 57 73"
+                      stroke="#4d3023"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="info">
+            <div class="gift">MİŞKA</div>
+            <div class="action"><span class="number">1000</span> Takibçi göndərək</div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Hədiyyəni göndər • Takibçini al
     </div>
 
 </div>
