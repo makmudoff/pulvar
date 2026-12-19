@@ -1,1 +1,452 @@
-salam
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07130f">
+<title>WPYUKLE.NET | Premium Store</title>
+<meta name="description" content="WPYUKLE.NET - Rəqəmsal məhsullar və WhatsApp Plus sifarişi.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+--bg:#07130f;
+--panel:#10231a;
+--gold:#e5c477;
+--green:#1d704a;
+--white:#f6f7f2;
+--muted:#a4b5aa;
+--border:rgba(229,196,119,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--white);
+font-family:Inter,Arial,sans-serif;
+overflow-x:hidden;
+}
+button,input{font:inherit}
+a{text-decoration:none;color:inherit}
+.snow{
+position:fixed;top:-20px;color:white;
+z-index:20;pointer-events:none;
+animation:fall linear infinite;
+opacity:.6;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg)}
+}
+header{
+position:sticky;top:0;z-index:10;
+background:rgba(7,19,15,.95);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+}
+.nav{
+max-width:1150px;margin:auto;padding:18px 22px;
+display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-weight:900;font-size:23px;letter-spacing:-1px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:25px;color:var(--muted);font-size:13px}
+.nav-links a:hover{color:var(--gold)}
+.nav-btn{
+background:var(--gold);color:#17251c;
+padding:11px 17px;border-radius:10px;
+font-size:12px;font-weight:800;
+}
+.hero{
+max-width:1150px;margin:auto;padding:85px 22px 65px;
+display:grid;grid-template-columns:1.15fr .85fr;
+align-items:center;gap:50px;
+}
+.tag{
+display:inline-flex;gap:9px;align-items:center;
+padding:9px 14px;border:1px solid var(--border);
+border-radius:30px;color:var(--gold);
+font-size:11px;font-weight:800;
+background:#e5c4770b;
+}
+.hero h1{
+font-size:clamp(40px,6vw,68px);
+line-height:1.08;letter-spacing:-3px;
+margin:25px 0 20px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+color:var(--muted);line-height:1.8;
+font-size:14px;max-width:490px;
+}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.primary,.secondary{
+border:0;border-radius:11px;padding:15px 20px;
+font-size:13px;font-weight:800;cursor:pointer;
+display:inline-flex;gap:10px;align-items:center;
+justify-content:center;
+}
+.primary{background:var(--gold);color:#17251c}
+.secondary{background:#14271e;color:white;border:1px solid var(--border)}
+.primary:hover{background:#f1d998;transform:translateY(-2px)}
+.hero-art{
+min-height:330px;border:1px solid var(--border);
+border-radius:25px;
+background:radial-gradient(circle at 50% 30%,#245c3e,#10291c 45%,#0b1b13 80%);
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;position:relative;overflow:hidden;
+}
+.hero-art:before{
+content:"";position:absolute;width:260px;height:260px;
+border:1px solid #e5c47730;border-radius:50%;
+}
+.big-icon{
+width:115px;height:115px;border-radius:30px;
+background:linear-gradient(145deg,#2a9a65,#145b3b);
+display:grid;place-items:center;font-size:57px;
+color:white;box-shadow:0 20px 50px #0008;z-index:1;
+}
+.hero-art h2{margin-top:24px;font-size:22px}
+.hero-art small{color:var(--gold);margin-top:8px}
+.spark{position:absolute;color:var(--gold);font-size:22px}
+.s1{top:45px;left:55px}
+.s2{right:60px;top:85px}
+.s3{bottom:45px;right:65px}
+.section{max-width:1150px;margin:auto;padding:45px 22px}
+.section-head{text-align:center;margin-bottom:32px}
+.section-head h2{font-size:30px;letter-spacing:-1px}
+.section-head p{color:var(--muted);font-size:13px;margin-top:10px}
+.product{
+max-width:490px;margin:auto;padding:27px;
+border:1px solid var(--border);border-radius:20px;
+background:linear-gradient(145deg,#142c20,#0c1c14);
+}
+.product-top{display:flex;justify-content:space-between;align-items:center}
+.product-icon{
+width:60px;height:60px;border-radius:17px;
+background:#176b45;display:grid;place-items:center;font-size:30px;
+}
+.badge{
+background:#293c2c;color:var(--gold);
+padding:8px 11px;border-radius:20px;
+font-size:10px;font-weight:800;
+}
+.product h3{font-size:22px;margin-top:22px}
+.product p{color:var(--muted);font-size:13px;line-height:1.7;margin:10px 0 20px}
+.price{font-size:32px;font-weight:900;color:var(--gold)}
+.price small{font-size:12px;color:var(--muted);font-weight:500}
+.product button{width:100%;margin-top:22px}
+.features{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:17px;margin-top:35px;
+}
+.feature{
+background:var(--panel);border:1px solid var(--border);
+border-radius:15px;padding:22px;
+}
+.feature i{font-size:23px;color:var(--gold);margin-bottom:15px}
+.feature h3{font-size:14px;margin-bottom:8px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.7}
+.payment{
+display:none;max-width:570px;margin:25px auto;
+background:#10231a;border:1px solid var(--border);
+border-radius:20px;padding:26px;
+}
+.payment.show{display:block;animation:appear .35s ease}
+@keyframes appear{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+.payment h2{font-size:22px;margin-bottom:10px}
+.sub{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:22px}
+.bank-card{
+background:linear-gradient(135deg,#244f37,#10251a);
+border:1px solid #54724e;border-radius:15px;
+padding:22px;margin-bottom:20px;
+}
+.bank{font-size:11px;color:#d4dfd0}
+.bank-name{font-size:19px;font-weight:800;margin-top:12px}
+.number{
+font-size:clamp(17px,4vw,23px);
+letter-spacing:2px;margin:25px 0 16px;font-weight:800;
+}
+.holder{font-size:12px;color:var(--gold);margin-top:12px}
+.copy{
+border:1px solid #ffffff35;background:#ffffff12;
+color:white;padding:9px 12px;border-radius:8px;
+cursor:pointer;font-size:11px;
+}
+.card-row{display:flex;justify-content:space-between;align-items:center}
+.form-group{margin:16px 0}
+.form-group label.title-label{
+display:block;font-size:12px;margin-bottom:9px;color:#d5e1d8;
+}
+.form-group input{
+width:100%;padding:14px;background:#09170f;
+border:1px solid var(--border);border-radius:10px;
+color:white;outline:none;font-size:13px;
+}
+.form-group input:focus{border-color:var(--gold)}
+.upload{
+display:block;width:100%;padding:16px;
+border:1px dashed #9a9369;border-radius:10px;
+text-align:center;color:var(--gold);font-size:12px;cursor:pointer;
+}
+.upload input{display:none}
+.notice{
+font-size:11px;line-height:1.7;color:#d5c28e;
+background:#382e17;padding:13px;border-radius:9px;margin:17px 0;
+}
+.submit{width:100%}
+footer{
+border-top:1px solid var(--border);margin-top:60px;
+padding:30px 20px;text-align:center;
+color:var(--muted);font-size:11px;line-height:2;
+}
+footer strong{color:var(--gold)}
+@media(max-width:750px){
+.nav{padding:15px}
+.nav-links{display:none}
+.hero{grid-template-columns:1fr;padding-top:55px;gap:35px}
+.hero h1{letter-spacing:-2px}
+.hero-art{min-height:280px}
+.features{grid-template-columns:1fr}
+.section{padding-top:35px}
+.product{padding:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="nav">
+<a class="logo" href="#">WPYUKLE<span>.NET</span></a>
+<div class="nav-links">
+<a href="#home">Ana səhifə</a>
+<a href="#products">Məhsullar</a>
+<a href="#features">Üstünlüklər</a>
+</div>
+<a href="#products" class="nav-btn">
+<i class="fa-solid fa-bag-shopping"></i> Mağaza
+</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div>
+<div class="tag">
+<i class="fa-solid fa-snowflake"></i>
+YENİ İL 2027 XÜSUSİ KAMPANİYASI
+</div>
+<h1>Rəqəmsal dünyaya <span>yeni nəfəs.</span></h1>
+<p>
+WPYUKLE.NET ilə rəqəmsal məhsullarını asanlıqla əldə et.
+Rahat sifariş, bank köçürməsi və sadə yükləmə prosesi.
+</p>
+<div class="actions">
+<a href="#products" class="primary">
+<i class="fa-solid fa-download"></i> Məhsullara bax
+</a>
+<a href="#features" class="secondary">
+<i class="fa-solid fa-circle-info"></i> Ətraflı məlumat
+</a>
+</div>
+</div>
+
+<div class="hero-art">
+<i class="fa-solid fa-star spark s1"></i>
+<i class="fa-solid fa-snowflake spark s2"></i>
+<i class="fa-solid fa-sparkles spark s3"></i>
+<div class="big-icon"><i class="fa-brands fa-whatsapp"></i></div>
+<h2>WPYUKLE STORE</h2>
+<small>PREMIUM DIGITAL EXPERIENCE</small>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="section-head">
+<h2>Rəqəmsal məhsullar</h2>
+<p>Sənin üçün seçilmiş məhsullar</p>
+</div>
+
+<div class="product">
+<div class="product-top">
+<div class="product-icon">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+<span class="badge">
+<i class="fa-solid fa-star"></i> PREMIUM
+</span>
+</div>
+<h3>WhatsApp Plus</h3>
+<p>
+WhatsApp Plus üçün sifariş səhifəsi.
+Uyğun cihaz və versiya məlumatlarını sifarişdən əvvəl yoxla.
+</p>
+<div class="price">7 AZN <small>/ başlanğıc qiymət</small></div>
+<button class="primary" onclick="openPayment()">
+<i class="fa-solid fa-cart-shopping"></i>
+İndi sifariş et
+</button>
+</div>
+</section>
+
+<section class="section" id="features">
+<div class="section-head">
+<h2>Niyə WPYUKLE.NET?</h2>
+<p>Rahat və aydın sifariş təcrübəsi</p>
+</div>
+
+<div class="features">
+<div class="feature">
+<i class="fa-solid fa-user-lock"></i>
+<h3>Qeydiyyatsız istifadə</h3>
+<p>Hesab yaratmadan sifariş verə bilərsən.</p>
+</div>
+<div class="feature">
+<i class="fa-solid fa-credit-card"></i>
+<h3>Bank köçürməsi</h3>
+<p>Bank kartına köçürmə ilə ödəniş imkanı.</p>
+</div>
+<div class="feature">
+<i class="fa-solid fa-shield-halved"></i>
+<h3>Ödəniş yoxlanışı</h3>
+<p>Qəbz admin tərəfindən yoxlanıldıqdan sonra sifariş tamamlanır.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="payment-section">
+<div class="payment" id="payment">
+
+<h2><i class="fa-solid fa-wallet" style="color:var(--gold)"></i> Ödəniş bölməsi</h2>
+<p class="sub">Bank kartına köçürmə et və ödəniş qəbzini təqdim et.</p>
+
+<div class="bank-card">
+<div class="bank">BANK MƏLUMATI</div>
+<div class="bank-name">LEO BANK</div>
+
+<div class="number" id="cardNumber">
+4098 5844 7379 0168
+</div>
+
+<div class="card-row">
+<div class="holder">KART SAHİBİ: M.A.</div>
+<button class="copy" onclick="copyCard()">
+<i class="fa-regular fa-copy"></i> Kopyala
+</button>
+</div>
+</div>
+
+<div class="form-group">
+<label class="title-label">Sifariş məbləği (AZN)</label>
+<input type="number" id="amount" value="7" min="1">
+</div>
+
+<div class="form-group">
+<label class="title-label">Əlaqə üçün telefon və ya e-poçt</label>
+<input type="text" id="contact" placeholder="Əlaqə məlumatınız">
+</div>
+
+<div class="form-group">
+<label class="title-label">Ödəniş qəbzinin şəkli</label>
+<label class="upload">
+<i class="fa-solid fa-cloud-arrow-up"></i>
+<span id="fileText"> Qəbzi seçmək üçün kliklə</span>
+<input type="file" id="receipt" accept="image/*,.pdf" onchange="fileChanged(this)">
+</label>
+</div>
+
+<div class="notice">
+<i class="fa-solid fa-circle-info"></i>
+Ödəniş qəbzi yoxlanıldıqdan sonra sifariş təsdiqlənəcək.
+Təsdiq olmadan yükləmə linki açılmır.
+</div>
+
+<button class="primary submit" onclick="submitOrder()">
+<i class="fa-solid fa-paper-plane"></i>
+Ödəniş qəbzini göndər
+</button>
+
+<p id="result" style="font-size:12px;margin-top:15px;color:var(--gold)"></p>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>WPYUKLE.NET</strong><br>
+© 2027 Bütün hüquqlar qorunur.<br>
+Rəqəmsal xidmətlər platforması.
+<p style="margin-top:12px">
+WhatsApp Plus rəsmi WhatsApp məhsulu deyil.
+Qeyri-rəsmi tətbiqlər hesab və cihaz təhlükəsizliyi riski yarada bilər.
+</p>
+</footer>
+
+<script>
+
+// YENİ İL QAR ANİMASİYASI
+for(let i=0;i<35;i++){
+const s=document.createElement('div');
+s.className='snow';
+s.innerHTML='❄';
+s.style.left=Math.random()*100+'%';
+s.style.fontSize=(8+Math.random()*12)+'px';
+s.style.animationDuration=(6+Math.random()*10)+'s';
+s.style.animationDelay=(-Math.random()*10)+'s';
+document.body.appendChild(s);
+}
+
+// ÖDƏNİŞ BÖLMƏSİ
+function openPayment(){
+document.getElementById('payment').classList.add('show');
+document.getElementById('payment-section').scrollIntoView({behavior:'smooth'});
+}
+
+// KART NÖMRƏSİNİ KOPYALA
+function copyCard(){
+const card='4098584473790168';
+if(navigator.clipboard){
+navigator.clipboard.writeText(card)
+.then(()=>alert('Kart nömrəsi kopyalandı.'));
+}else{
+alert('Kart nömrəsi: 4098 5844 7379 0168');
+}
+}
+
+// QƏBZ SEÇİMİ
+function fileChanged(input){
+document.getElementById('fileText').textContent=
+input.files.length?input.files[0].name:'Qəbzi seçmək üçün kliklə';
+}
+
+// SİFARİŞ FORMASI
+function submitOrder(){
+const contact=document.getElementById('contact').value.trim();
+const amount=Number(document.getElementById('amount').value);
+const file=document.getElementById('receipt').files[0];
+const result=document.getElementById('result');
+
+if(!contact||!amount||amount<1||!file){
+result.textContent='Bütün məlumatları doldur və qəbz əlavə et.';
+return;
+}
+
+if(file.size>5*1024*1024){
+result.textContent='Qəbz 5 MB-dan kiçik olmalıdır.';
+return;
+}
+
+result.textContent='Forma hazırdır, lakin sifarişin göndərilməsi üçün server bağlantısı tələb olunur.';
+}
+
+</script>
+</body>
+</html>
